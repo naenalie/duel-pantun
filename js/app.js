@@ -184,7 +184,7 @@ $('form').addEventListener('submit', e => {
 });
 
 $('again').addEventListener('click', () => {
-  if (!state.last) return;
+  if (!state.last || state.phase !== 'verdict') return;
   state.bot -= state.last.bot;
   const bj = botTurn(state.last.lines);
   state.last.bot = bj.total;
@@ -195,6 +195,7 @@ $('again').addEventListener('click', () => {
 $('temp').addEventListener('input', () => { $('temp-out').textContent = fmt(parseFloat($('temp').value)); });
 
 $('next').addEventListener('click', () => {
+  if (state.phase !== 'verdict') return;
   if (state.round >= ROUNDS) return finish();
   state.round++;
   state.phase = 'write';
