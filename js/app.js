@@ -154,6 +154,11 @@ function updateBoard() {
     : 'Mesin belum belajar darimu';
 }
 
+// Tombol tidak mengambil fokus dari kolom isian. Kalau kolom kehilangan fokus,
+// barisnya digambar ulang dan tombol bisa bergeser di antara tekan dan lepas,
+// sehingga ketukan pertama di ponsel meleset.
+['submit', 'example'].forEach(id => $(id).addEventListener('mousedown', e => e.preventDefault()));
+
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   if (state.phase !== 'write') return;
