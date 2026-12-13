@@ -1,0 +1,25 @@
+## Pemenggal suku kata
+71/74 kata benar (95.9%). Salah: saudara (sa·u·da·ra, seharusnya 3), mau (mau, seharusnya 2), aula (a·u·la, seharusnya 2)
+
+## Korpus
+77 pantun, 308 baris, 688 kata unik. 77/77 pantun semua barisnya 8-12 suku kata.
+
+## Naive Bayes (leave-one-out)
+Tema: 41/77 = 53.2% (tebak kelas terbanyak: 26.0%).
+Peran baris sampiran/isi: 254/308 = 82.5% (acak: 50%).
+
+## Kejutan (bit per kata, kata rima dihitung dua kali)
+Pantun korpus, model dilatih tanpa pantun itu: rata-rata 9.67 bit.
+Pantun baru dengan kata di luar korpus (3 contoh di halaman): 10.11, 10.13, 9.99 bit.
+
+## Balasan mesin, suhu 0.6 (40 percobaan)
+Gagal menyusun: 0. Sah a-b-a-b + 8-12 suku kata: 40/40. Baris baru (tidak ada di korpus): 80.0%. Kejutan rata-rata: 2.67 bit. Nilai rata-rata: 62.0/100 (sampiran-isi 18.6/20).
+
+## Balasan mesin, suhu 1 (40 percobaan)
+Gagal menyusun: 0. Sah a-b-a-b + 8-12 suku kata: 40/40. Baris baru (tidak ada di korpus): 87.5%. Kejutan rata-rata: 2.92 bit. Nilai rata-rata: 62.2/100 (sampiran-isi 17.6/20).
+
+## Balasan mesin, suhu 1.4 (40 percobaan)
+Gagal menyusun: 0. Sah a-b-a-b + 8-12 suku kata: 40/40. Baris baru (tidak ada di korpus): 87.5%. Kejutan rata-rata: 3.01 bit. Nilai rata-rata: 62.4/100 (sampiran-isi 17.3/20).
+
+## Mesin belajar dari pemain
+Pantun yang sama ditulis ulang setelah mesin belajar: 10.11 → 1.98, 10.14 → 2.29, 10.01 → 2.25 bit.

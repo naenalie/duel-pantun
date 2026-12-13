@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duel Pantun: kejutkan mesinnya</title>
+<meta name="description" content="Beradu pantun dengan mesin yang menebak setiap katamu. Pantun yang sah dan tidak tertebak menang. Semua berjalan di browser.">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <h1>Duel Pantun</h1>
+  <p class="lede">Mesin ini membaca 77 pantun dan menebak setiap kata yang kamu ketik. Tulis pantun yang tetap sah (a-b-a-b, 8 sampai 12 suku kata), tapi meleset dari tebakannya. Makin meleset, makin besar poinmu. Setelah itu mesin membalas dengan pantunnya sendiri.</p>
+  <div class="board" aria-live="polite">
+    <span id="round">Ronde 1 dari 3</span>
+    <span>Kamu <b id="score-you">0</b></span>
+    <span>Mesin <b id="score-bot">0</b></span>
+    <span id="learned" class="muted">Mesin belum belajar darimu</span>
+  </div>
+</header>
+
+<main class="duel">
+  <section class="sheet" aria-labelledby="h-you">
+    <h2 id="h-you">Pantunmu</h2>
+    <form id="form" autocomplete="off">
+      <div class="line" data-i="0">
+        <label for="l0">Sampiran 1</label>
+        <input id="l0" name="l0" spellcheck="false" placeholder="Pergi ke pasar membeli tomat">
+        <div class="meta"><span class="syl"></span><span class="chips"></span></div>
+      </div>
+      <div class="line" data-i="1">
+        <label for="l1">Sampiran 2</label>
+        <input id="l1" name="l1" spellcheck="false">
+        <div class="meta"><span class="syl"></span><span class="chips"></span></div>
+      </div>
+      <div class="line" data-i="2">
+        <label for="l2">Isi 1</label>
+        <input id="l2" name="l2" spellcheck="false">
+        <div class="meta"><span class="syl"></span><span class="chips"></span></div>
+      </div>
+      <div class="line" data-i="3">
+        <label for="l3">Isi 2</label>
+        <input id="l3" name="l3" spellcheck="false">
+        <div class="meta"><span class="syl"></span><span class="chips"></span></div>
+      </div>
+      <div class="actions">
+        <button type="submit" id="submit">Serahkan pantun</button>
+        <button type="button" id="example" class="quiet">Isi contoh</button>
+      </div>
+      <p class="legend">
+        <span class="w b0">ditebak</span>
+        <span class="w b1">biasa</span>
+        <span class="w b2">mengejutkan</span>
+        <span class="w b3">kata baru</span>
+        <span class="muted">Angka kecil = bit kejutan.</span>
+      </p>
+    </form>
+  </section>
+
+  <section class="mind" aria-labelledby="h-mind">
+    <h2 id="h-mind">Isi kepala mesin</h2>
+    <div id="guess">
+      <h3>Tebakan kata berikutnya</h3>
+      <p id="guess-ctx" class="muted">Klik salah satu baris dan mulai mengetik.</p>
+      <ol id="guess-list" class="bars"></ol>
+    </div>
+    <div id="bet" hidden>
+      <h3>Taruhan rima</h3>
+      <p id="bet-ctx" class="muted"></p>
+      <ol id="bet-list" class="bars"></ol>
+    </div>
+    <div>
+      <h3>Tema yang ditangkap</h3>
+      <ol id="theme-list" class="bars"></ol>
+    </div>
+  </section>
+</main>
+
+<section id="verdict" class="verdict" hidden aria-live="polite">
+  <div class="col">
+    <h2>Nilai pantunmu <b id="you-total"></b></h2>
+    <dl class="parts" id="you-parts"></dl>
+    <ul class="reasons" id="you-reasons"></ul>
+  </div>
+  <div class="col">
+    <h2>Balasan mesin <b id="bot-total"></b></h2>
+    <div id="bot-pantun" class="pantun"></div>
+    <dl class="parts" id="bot-parts"></dl>
+    <details id="bot-how">
+      <summary>Cara mesin menulisnya</summary>
+      <div id="bot-log"></div>
+    </details>
+    <ul class="reasons" id="bot-reasons"></ul>
+  </div>
+  <div class="next">
+    <label class="temp">Keberanian mesin
+      <input type="range" id="temp" min="0.5" max="1.6" step="0.1" value="1">
+      <output id="temp-out">1,0</output>
+    </label>
+    <button type="button" id="again" class="quiet">Mesin, coba balas lagi</button>
+    <button type="button" id="next">Ronde berikutnya</button>
+  </div>
+</section>
+
+<section id="final" class="final" hidden aria-live="polite">
+  <h2 id="final-title"></h2>
+  <p id="final-text"></p>
+  <button type="button" id="restart">Main lagi</button>
+</section>
+
+<footer class="foot">
+  <p>Semua berjalan di browsermu: trigram dengan pemulusan Witten-Bell, Naive Bayes untuk tema dan peran baris, pemenggal suku kata bahasa Indonesia, dan penulisan baris mundur dari kata rima. Tidak ada server, tidak ada kunci API. <a href="https://github.com/naenalie/duel-pantun">Kode dan catatan riset</a>.</p>
+</footer>
+
+<a class="mark" href="https://github.com/naenalie" title="naenalie di GitHub">
+  <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+      <circle class="k-ear" cx="13" cy="22" r="11"/>
+      <circle class="k-ear" cx="51" cy="22" r="11"/>
+      <circle class="k-ear-in" cx="14" cy="23" r="5.5" stroke="none"/>
+      <circle class="k-ear-in" cx="50" cy="23" r="5.5" stroke="none"/>
+      <ellipse class="k-head" cx="32" cy="36" rx="20" ry="18"/>
+    </g>
+    <ellipse class="k-nose" cx="32" cy="38" rx="6" ry="7.5"/>
+    <ellipse cx="30" cy="35" rx="1.6" ry="2.2" fill="#fff" opacity=".7"/>
+    <circle class="k-eye" cx="22.5" cy="33" r="2.4"/>
+    <circle class="k-eye" cx="41.5" cy="33" r="2.4"/>
+    <ellipse class="k-cheek" cx="19" cy="41" rx="3.4" ry="2.2"/>
+    <ellipse class="k-cheek" cx="45" cy="41" rx="3.4" ry="2.2"/>
+    <path d="M29 47.5q3 2.4 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <span>naenalie</span>
+</a>
+
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>
