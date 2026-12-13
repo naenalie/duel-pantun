@@ -14,7 +14,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 const state = { round: 1, you: 0, bot: 0, last: null, phase: 'write' };
 
 const EXAMPLES = [
-  ['Beli pulsa di konter depan', 'Konternya tutup karena hujan', 'Tugas kuliah datang berdepan', 'Semangat jangan sampai luntur di jalan'],
+  ['Beli pulsa di konter depan', 'Pulang lewat jalan yang sepi', 'Tugas kuliah jangan ditinggalkan', 'Nanti begadang sampai pagi'],
   ['Kapal selam lewat Selat Lombok', 'Membawa jagung dan kelapa muda', 'Kalau rindu jangan mengamuk', 'Simpan dulu di dalam dada'],
   ['Kipas angin berputar pelan', 'Di atas meja ada kalkulator', 'Rajin menabung setiap bulan', 'Biar liburan tidak tekor'],
 ];

@@ -65,6 +65,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--hot); outli
 
 .mind { border-left: 1px solid var(--rule); padding-left: 28px; }
 .mind h3:first-child { margin-top: 0; }
+.mind > div + div { margin-top: 28px; }
 .bars { list-style: none; margin: 0; padding: 0; }
 .bars li { display: grid; grid-template-columns: 9ch 1fr 6ch; gap: 10px; align-items: center; font-size: 14px; padding: 3px 0; }
 .bars .word { font-family: var(--serif); font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
